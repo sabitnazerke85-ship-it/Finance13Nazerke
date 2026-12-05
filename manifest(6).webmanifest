@@ -1,0 +1,25 @@
+{
+  "name": "Қаржылық жоспар — Finance13",
+  "short_name": "Finance13",
+  "description": "Жарнама сценарийлерін салыстыратын қаржылық қолданба",
+  "lang": "kk-KZ",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fb",
+  "theme_color": "#2455a4",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

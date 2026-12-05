@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2455a4">
+  <meta name="description" content="Жарнама сценарийлерін салыстыратын қаржылық PWA қолданбасы">
+  <title>Қаржылық жоспар — Finance13</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./chart.umd.min.js"></script>
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand-mark">₸</div>
+    <div>
+      <p class="eyebrow">FINANCE13 · PWA</p>
+      <h1>Қаржылық жоспар</h1>
+      <p class="sub">Жарнама бюджетін өзгертіп, екі сценарийді салыстырыңыз</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel">
+      <div class="section-head">
+        <div><p class="eyebrow">БАСТАПҚЫ ДЕРЕКТЕР</p><h2>Есеп параметрлері</h2></div>
+        <span class="tag">₸ теңгемен</span>
+      </div>
+      <div class="fields">
+        <label>Бастапқы түсім <span><input id="revenue" type="number" min="0" value="500000"></span></label>
+        <label>Өзгермелі шығын <span><input id="variable" type="number" min="0" value="280000"></span></label>
+        <label>Басқа шығын <span><input id="other" type="number" min="0" value="70000"></span></label>
+        <label>Бастапқы жарнама <span><input id="baseAd" type="number" min="0" value="30000"></span></label>
+        <label>Жаңа жарнама бюджеті <span><input id="newAd" type="number" min="0" value="50000"></span></label>
+        <label>Болжанған түсім өсімі (%) <span><input id="growth" type="number" min="-100" max="500" step="0.1" value="0"></span></label>
+      </div>
+      <div class="actions">
+        <button id="reset" class="secondary" type="button">Бастапқы мәндер</button>
+        <span id="saved" class="saved" aria-live="polite">Мәндер осы құрылғыда сақталады</span>
+      </div>
+    </section>
+
+    <section class="results">
+      <article class="metric">
+        <p>Бастапқы қаржылық нәтиже</p><strong id="baseResult">120 000 ₸</strong>
+        <small>Түсім − өзгермелі шығын − басқа шығын − бастапқы жарнама</small>
+      </article>
+      <article class="metric accent">
+        <p>Жаңа сценарий нәтижесі</p><strong id="newResult">100 000 ₸</strong>
+        <small id="delta">Айырма: −20 000 ₸</small>
+      </article>
+      <article class="metric">
+        <p>Қажетті ең аз түсім өсімі</p><strong id="threshold">4,0%</strong>
+        <small>Жаңа бюджет бастапқы нәтижені кемітпеуі үшін</small>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <div><p class="eyebrow">СЦЕНАРИЙЛЕР</p><h2>Нәтижелерді салыстыру</h2></div>
+      </div>
+      <div class="scenario-grid">
+        <div class="scenario"><span class="dot blue"></span><div><b>Бастапқы сценарий</b><strong id="baseSummary">120 000 ₸</strong><small>Жарнама: 30 000 ₸ · өсім: 0%</small></div></div>
+        <div class="scenario"><span class="dot purple"></span><div><b>Жаңа сценарий</b><strong id="newSummary">100 000 ₸</strong><small id="newDetails">Жарнама: 50 000 ₸ · өсім: 0%</small></div></div>
+      </div>
+      <div class="chart-wrap"><canvas id="financeChart" role="img" aria-label="Екі сценарийдің қаржылық нәтижелер диаграммасы"></canvas></div>
+      <p class="hint" id="chartHint">Диаграмма бастапқы және жаңа сценарийдің қаржылық нәтижесін көрсетеді.</p>
+    </section>
+
+    <section class="note">
+      <b>Есептеу формуласы</b>
+      <p>Қаржылық нәтиже = түсім × (1 + өсім %) − өзгермелі шығын − басқа шығын − жарнама бюджеті.</p>
+      <p>Ең аз өсім = (жаңа жарнама − бастапқы жарнама) ÷ бастапқы түсім × 100%.</p>
+    </section>
+    <footer>Finance13 · Деректер браузердің localStorage жадында сақталады.</footer>
+  </main>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(console.error));
+    }
+  </script>
+</body>
+</html>
